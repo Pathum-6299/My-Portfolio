@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pathum's Portfolio</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: "Roboto", sans-serif;
+      }
+
+      body {
+        background-color: #f4f4f9;
+        color: #333;
+        line-height: 1.6;
+      }
+
+      header {
+        text-align: center;
+        padding: 80px 20px 40px;
+        background: linear-gradient(to right, #6a11cb, #2575fc);
+        color: #fff;
+      }
+
+      header h1 {
+        font-size: 3rem;
+        margin-bottom: 10px;
+      }
+
+      header p {
+        font-size: 1.2rem;
+        margin-bottom: 20px;
+      }
+
+      .social-icons {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        font-size: 1.5rem;
+      }
+
+      .social-icons a {
+        color: #fff;
+        text-decoration: none;
+        transition: transform 0.3s, color 0.3s;
+      }
+
+      .social-icons a:hover {
+        transform: scale(1.2);
+        color: #ffeb3b;
+      }
+
+      section {
+        max-width: 900px;
+        margin: 40px auto;
+        padding: 0 20px;
+      }
+
+      h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        font-size: 2rem;
+        color: #2575fc;
+      }
+
+      .about,
+      .skills {
+        text-align: center;
+      }
+
+      .skills-container {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-top: 20px;
+      }
+
+      .skill {
+        background: #fff;
+        padding: 15px 25px;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s;
+      }
+
+      .skill:hover {
+        transform: translateY(-5px);
+      }
+
+      footer {
+        text-align: center;
+        padding: 20px;
+        color: #555;
+        font-size: 0.9rem;
+      }
+
+      @media (max-width: 600px) {
+        header h1 {
+          font-size: 2.2rem;
+        }
+        .skills-container {
+          flex-direction: column;
+          align-items: center;
+        }
+      }
+    </style>
+    <script
+      src="https://kit.fontawesome.com/a076d05399.js"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+  <body>
+    <header>
+      <h1>Pathum</h1>
+      <p>Software Engineer | React | Python | DevOps</p>
+      <div class="social-icons">
+        <a href="https://github.com/" target="_blank"
+          ><i class="fab fa-github"></i
+        ></a>
+        <a href="https://linkedin.com/" target="_blank"
+          ><i class="fab fa-linkedin"></i
+        ></a>
+        <a href="mailto:your.email@example.com"
+          ><i class="fas fa-envelope"></i
+        ></a>
+      </div>
+    </header>
+
+    <section class="about">
+      <h2>About Me</h2>
+      <p>
+        Hello! I am a passionate software engineer experienced in building web
+        applications using React, Python, and automating DevOps pipelines. I
+        love creating clean, efficient, and user-friendly solutions.
+      </p>
+    </section>
+
+    <section class="skills">
+      <h2>Skills</h2>
+      <div class="skills-container">
+        <div class="skill">React</div>
+        <div class="skill">Python</div>
+        <div class="skill">Docker</div>
+        <div class="skill">Kubernetes</div>
+        <div class="skill">CI/CD</div>
+        <div class="skill">HTML & CSS</div>
+      </div>
+    </section>
+
+    <footer>&copy; 2025 Pathum. All rights reserved.</footer>
+  </body>
+</html>
