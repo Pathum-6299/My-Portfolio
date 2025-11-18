@@ -3,158 +3,878 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Pathum's Portfolio</title>
+    <title>Pathum Himantha | Full Stack Developer</title>
     <link
-      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap"
       rel="stylesheet"
     />
     <style>
       * {
-        box-sizing: border-box;
         margin: 0;
         padding: 0;
-        font-family: "Roboto", sans-serif;
+        box-sizing: border-box;
       }
 
       body {
-        background-color: #f4f4f9;
-        color: #333;
-        line-height: 1.6;
+        font-family: "Inter", sans-serif;
+        background: #0a0a0a;
+        color: #e0e0e0;
+        overflow-x: hidden;
       }
 
-      header {
-        text-align: center;
-        padding: 80px 20px 40px;
-        background: linear-gradient(to right, #6a11cb, #2575fc);
-        color: #fff;
-      }
-
-      header h1 {
-        font-size: 3rem;
-        margin-bottom: 10px;
-      }
-
-      header p {
-        font-size: 1.2rem;
-        margin-bottom: 20px;
-      }
-
-      .social-icons {
+      /* Hero Section */
+      .hero {
+        min-height: 100vh;
         display: flex;
+        align-items: center;
         justify-content: center;
-        gap: 20px;
-        font-size: 1.5rem;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        position: relative;
+        overflow: hidden;
       }
 
-      .social-icons a {
+      .hero::before {
+        content: "";
+        position: absolute;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(
+          circle,
+          rgba(255, 255, 255, 0.1) 1px,
+          transparent 1px
+        );
+        background-size: 50px 50px;
+        animation: moveGrid 20s linear infinite;
+      }
+
+      @keyframes moveGrid {
+        0% {
+          transform: translate(0, 0);
+        }
+        100% {
+          transform: translate(50px, 50px);
+        }
+      }
+
+      .hero-content {
+        text-align: center;
+        z-index: 1;
+        padding: 20px;
+      }
+
+      .hero h1 {
+        font-size: 4.5rem;
+        font-weight: 800;
+        margin-bottom: 10px;
+        color: #fff;
+        text-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        animation: fadeInUp 0.8s ease;
+      }
+
+      .hero .subtitle {
+        font-size: 1.5rem;
+        font-weight: 300;
+        color: rgba(255, 255, 255, 0.9);
+        margin-bottom: 30px;
+        animation: fadeInUp 0.8s ease 0.2s both;
+      }
+
+      .hero .tagline {
+        font-size: 1.1rem;
+        color: rgba(255, 255, 255, 0.8);
+        max-width: 600px;
+        margin: 0 auto 40px;
+        animation: fadeInUp 0.8s ease 0.4s both;
+      }
+
+      .social-links {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        animation: fadeInUp 0.8s ease 0.6s both;
+      }
+
+      .social-links a {
+        width: 50px;
+        height: 50px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
         color: #fff;
         text-decoration: none;
-        transition: transform 0.3s, color 0.3s;
+        font-size: 1.3rem;
+        transition: all 0.3s ease;
+        backdrop-filter: blur(10px);
       }
 
-      .social-icons a:hover {
-        transform: scale(1.2);
-        color: #ffeb3b;
-      }
-
-      section {
-        max-width: 900px;
-        margin: 40px auto;
-        padding: 0 20px;
-      }
-
-      h2 {
-        text-align: center;
-        margin-bottom: 20px;
-        font-size: 2rem;
-        color: #2575fc;
-      }
-
-      .about,
-      .skills {
-        text-align: center;
-      }
-
-      .skills-container {
-        display: flex;
-        justify-content: center;
-        gap: 20px;
-        flex-wrap: wrap;
-        margin-top: 20px;
-      }
-
-      .skill {
-        background: #fff;
-        padding: 15px 25px;
-        border-radius: 8px;
-        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        transition: transform 0.3s;
-      }
-
-      .skill:hover {
+      .social-links a:hover {
+        background: rgba(255, 255, 255, 0.3);
         transform: translateY(-5px);
       }
 
-      footer {
-        text-align: center;
-        padding: 20px;
-        color: #555;
-        font-size: 0.9rem;
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
       }
 
-      @media (max-width: 600px) {
-        header h1 {
-          font-size: 2.2rem;
+      /* Container */
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 80px 20px;
+      }
+
+      /* Section Title */
+      .section-title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 50px;
+        text-align: center;
+        position: relative;
+      }
+
+      .section-title::after {
+        content: "";
+        position: absolute;
+        bottom: -15px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 4px;
+        background: linear-gradient(90deg, #667eea, #764ba2);
+        border-radius: 2px;
+      }
+
+      /* About Section */
+      .about-section {
+        background: #111;
+      }
+
+      .about-content {
+        background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+        padding: 50px;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .about-content p {
+        font-size: 1.1rem;
+        line-height: 1.8;
+        color: #c0c0c0;
+        margin-bottom: 20px;
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 30px;
+        margin-top: 40px;
+      }
+
+      .stat-item {
+        text-align: center;
+        padding: 30px;
+        background: rgba(102, 126, 234, 0.1);
+        border-radius: 15px;
+        border: 1px solid rgba(102, 126, 234, 0.2);
+        transition: all 0.3s ease;
+      }
+
+      .stat-item:hover {
+        transform: translateY(-5px);
+        background: rgba(102, 126, 234, 0.15);
+      }
+
+      .stat-number {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #667eea;
+        margin-bottom: 10px;
+      }
+
+      .stat-label {
+        font-size: 0.95rem;
+        color: #999;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      /* Skills Section */
+      .skills-section {
+        background: #0a0a0a;
+      }
+
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 25px;
+      }
+
+      .skill-card {
+        background: linear-gradient(135deg, #1e1e1e 0%, #2a2a2a 100%);
+        padding: 30px 20px;
+        border-radius: 15px;
+        text-align: center;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        transition: all 0.4s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .skill-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(102, 126, 234, 0.2),
+          transparent
+        );
+        transition: left 0.5s ease;
+      }
+
+      .skill-card:hover::before {
+        left: 100%;
+      }
+
+      .skill-card:hover {
+        transform: translateY(-10px);
+        border-color: #667eea;
+        box-shadow: 0 15px 40px rgba(102, 126, 234, 0.3);
+      }
+
+      .skill-icon {
+        font-size: 2.5rem;
+        margin-bottom: 15px;
+      }
+
+      .skill-name {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #e0e0e0;
+      }
+
+      /* Projects Section */
+      .projects-section {
+        background: #111;
+      }
+
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 30px;
+      }
+
+      .project-card {
+        background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+        border-radius: 20px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        transition: all 0.4s ease;
+        position: relative;
+      }
+
+      .project-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: linear-gradient(90deg, #667eea, #764ba2);
+        transform: scaleX(0);
+        transition: transform 0.4s ease;
+      }
+
+      .project-card:hover::before {
+        transform: scaleX(1);
+      }
+
+      .project-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        border-color: rgba(102, 126, 234, 0.3);
+      }
+
+      .project-header {
+        padding: 30px 30px 20px;
+        background: linear-gradient(
+          135deg,
+          rgba(102, 126, 234, 0.1) 0%,
+          rgba(118, 75, 162, 0.1) 100%
+        );
+      }
+
+      .project-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 10px;
+      }
+
+      .project-subtitle {
+        font-size: 0.9rem;
+        color: #999;
+        margin-bottom: 15px;
+      }
+
+      .project-body {
+        padding: 20px 30px 30px;
+      }
+
+      .project-description {
+        color: #b0b0b0;
+        line-height: 1.6;
+        margin-bottom: 20px;
+      }
+
+      .project-tech {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .tech-tag {
+        padding: 6px 14px;
+        background: rgba(102, 126, 234, 0.15);
+        border: 1px solid rgba(102, 126, 234, 0.3);
+        border-radius: 20px;
+        font-size: 0.85rem;
+        color: #667eea;
+        font-weight: 500;
+      }
+
+      /* Experience Section */
+      .experience-section {
+        background: #0a0a0a;
+      }
+
+      .timeline {
+        position: relative;
+        padding-left: 50px;
+      }
+
+      .timeline::before {
+        content: "";
+        position: absolute;
+        left: 20px;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: linear-gradient(180deg, #667eea, #764ba2);
+      }
+
+      .timeline-item {
+        position: relative;
+        margin-bottom: 50px;
+        padding: 30px;
+        background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+        border-radius: 15px;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        transition: all 0.3s ease;
+      }
+
+      .timeline-item:hover {
+        border-color: rgba(102, 126, 234, 0.3);
+        transform: translateX(10px);
+      }
+
+      .timeline-item::before {
+        content: "";
+        position: absolute;
+        left: -39px;
+        top: 40px;
+        width: 16px;
+        height: 16px;
+        background: #667eea;
+        border-radius: 50%;
+        border: 3px solid #0a0a0a;
+        box-shadow: 0 0 20px rgba(102, 126, 234, 0.5);
+      }
+
+      .timeline-date {
+        display: inline-block;
+        padding: 5px 15px;
+        background: rgba(102, 126, 234, 0.2);
+        border-radius: 20px;
+        font-size: 0.85rem;
+        color: #667eea;
+        margin-bottom: 15px;
+      }
+
+      .timeline-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 10px;
+      }
+
+      .timeline-company {
+        font-size: 1.1rem;
+        color: #999;
+        margin-bottom: 15px;
+      }
+
+      .timeline-description {
+        color: #b0b0b0;
+        line-height: 1.6;
+        margin-bottom: 15px;
+      }
+
+      .timeline-tech {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 15px;
+      }
+
+      /* Contact Section */
+      .contact-section {
+        background: #111;
+        text-align: center;
+      }
+
+      .contact-info {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        flex-wrap: wrap;
+        margin-top: 40px;
+      }
+
+      .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 20px 30px;
+        background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+        border-radius: 15px;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        transition: all 0.3s ease;
+      }
+
+      .contact-item:hover {
+        border-color: rgba(102, 126, 234, 0.5);
+        transform: translateY(-5px);
+      }
+
+      .contact-icon {
+        font-size: 1.5rem;
+        color: #667eea;
+      }
+
+      .contact-text {
+        text-align: left;
+      }
+
+      .contact-label {
+        font-size: 0.85rem;
+        color: #999;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .contact-value {
+        font-size: 1.1rem;
+        color: #e0e0e0;
+        margin-top: 5px;
+      }
+
+      .contact-value a {
+        color: #e0e0e0;
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
+
+      .contact-value a:hover {
+        color: #667eea;
+      }
+
+      /* Footer */
+      footer {
+        background: #0a0a0a;
+        padding: 30px 20px;
+        text-align: center;
+        color: #666;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .hero h1 {
+          font-size: 2.5rem;
         }
-        .skills-container {
+
+        .hero .subtitle {
+          font-size: 1.2rem;
+        }
+
+        .section-title {
+          font-size: 2rem;
+        }
+
+        .projects-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .timeline {
+          padding-left: 30px;
+        }
+
+        .contact-info {
           flex-direction: column;
           align-items: center;
         }
       }
     </style>
-    <script
-      src="https://kit.fontawesome.com/a076d05399.js"
-      crossorigin="anonymous"
-    ></script>
   </head>
   <body>
-    <header>
-      <h1>Pathum</h1>
-      <p>Software Engineer | React | Python | DevOps</p>
-      <div class="social-icons">
-        <a href="https://github.com/" target="_blank"
-          ><i class="fab fa-github"></i
-        ></a>
-        <a href="https://linkedin.com/" target="_blank"
-          ><i class="fab fa-linkedin"></i
-        ></a>
-        <a href="mailto:your.email@example.com"
-          ><i class="fas fa-envelope"></i
-        ></a>
-      </div>
-    </header>
-
-    <section class="about">
-      <h2>About Me</h2>
-      <p>
-        Hello! I am a passionate software engineer experienced in building web
-        applications using React, Python, and automating DevOps pipelines. I
-        love creating clean, efficient, and user-friendly solutions.
-      </p>
-    </section>
-
-    <section class="skills">
-      <h2>Skills</h2>
-      <div class="skills-container">
-        <div class="skill">React</div>
-        <div class="skill">Python</div>
-        <div class="skill">Docker</div>
-        <div class="skill">Kubernetes</div>
-        <div class="skill">CI/CD</div>
-        <div class="skill">HTML & CSS</div>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1>PATHUM HIMANTHA</h1>
+        <p class="subtitle">Full Stack Developer & Software Engineer</p>
+        <p class="tagline">
+          Building scalable web applications and SaaS platforms with modern
+          technologies
+        </p>
+        <div class="social-links">
+          <a href="https://github.com/pathumh074" target="_blank" title="GitHub"
+            >⚡</a
+          >
+          <a
+            href="https://linkedin.com/in/pathum-himantha"
+            target="_blank"
+            title="LinkedIn"
+            >💼</a
+          >
+          <a href="mailto:pathumh074@gmail.com" title="Email">📧</a>
+        </div>
       </div>
     </section>
 
-    <footer>&copy; 2025 Pathum. All rights reserved.</footer>
+    <!-- About Section -->
+    <section class="about-section">
+      <div class="container">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-content">
+          <p>
+            Passionate and dedicated Software Developer with 1 year of hands-on
+            experience in full-stack development. Skilled in building scalable
+            web applications and SaaS platforms using modern technologies. I
+            bring strong problem-solving abilities, adaptability, and a
+            commitment to continuous learning.
+          </p>
+          <p>
+            Proven track record of delivering projects in PHP, Python, and
+            modern JavaScript frameworks like React. Currently pursuing Software
+            Engineering at CINEC Campus with a 3.8 GPA.
+          </p>
+
+          <div class="stats">
+            <div class="stat-item">
+              <div class="stat-number">3.8</div>
+              <div class="stat-label">GPA</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">8+</div>
+              <div class="stat-label">Projects</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">1+</div>
+              <div class="stat-label">Years Experience</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">10+</div>
+              <div class="stat-label">Technologies</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="skills-section">
+      <div class="container">
+        <h2 class="section-title">Technical Skills</h2>
+        <div class="skills-grid">
+          <div class="skill-card">
+            <div class="skill-icon">⚛️</div>
+            <div class="skill-name">React.js</div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-icon">📘</div>
+            <div class="skill-name">TypeScript</div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-icon">🐍</div>
+            <div class="skill-name">Python</div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-icon">🐘</div>
+            <div class="skill-name">PHP</div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-icon">🗄️</div>
+            <div class="skill-name">MySQL</div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-icon">🐳</div>
+            <div class="skill-name">Docker</div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-icon">🔄</div>
+            <div class="skill-name">CI/CD</div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-icon">⚡</div>
+            <div class="skill-name">FastAPI</div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-icon">🌐</div>
+            <div class="skill-name">REST API</div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-icon">🔷</div>
+            <div class="skill-name">PostgreSQL</div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-icon">📦</div>
+            <div class="skill-name">Django</div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-icon">⚙️</div>
+            <div class="skill-name">Flask</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects-section">
+      <div class="container">
+        <h2 class="section-title">Featured Projects</h2>
+        <div class="projects-grid">
+          <div class="project-card">
+            <div class="project-header">
+              <div class="project-title">Micro Credit System</div>
+              <div class="project-subtitle">Golden Asia Pvt Ltd</div>
+            </div>
+            <div class="project-body">
+              <p class="project-description">
+                Developed a comprehensive loan management system tailored to
+                micro-credit operations. Automated loan approval, repayment
+                tracking, and reporting functionalities.
+              </p>
+              <div class="project-tech">
+                <span class="tech-tag">PHP</span>
+                <span class="tech-tag">MySQL</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-header">
+              <div class="project-title">Backlink Generation Tool</div>
+              <div class="project-subtitle">campaign.mikqa.com</div>
+            </div>
+            <div class="project-body">
+              <p class="project-description">
+                Created a marketing automation tool to streamline backlink
+                campaigns. Supports campaign creation, scheduling, and
+                keyword-based link generation.
+              </p>
+              <div class="project-tech">
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">React.js</span>
+                <span class="tech-tag">SaaS</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-header">
+              <div class="project-title">Backlink Monitoring Tool</div>
+              <div class="project-subtitle">app.mikqa.com</div>
+            </div>
+            <div class="project-body">
+              <p class="project-description">
+                Developed a monitoring tool to track backlink quality, status,
+                and performance. Features analytics dashboard and email alerts
+                for link drops or errors.
+              </p>
+              <div class="project-tech">
+                <span class="tech-tag">React.js</span>
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">SaaS</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-header">
+              <div class="project-title">Vehicle Service POS System</div>
+              <div class="project-subtitle">Autospalk.com</div>
+            </div>
+            <div class="project-body">
+              <p class="project-description">
+                Built a comprehensive point-of-sale system for a vehicle service
+                center. Integrated inventory management, billing, and customer
+                service tracking.
+              </p>
+              <div class="project-tech">
+                <span class="tech-tag">React.js</span>
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">REST API</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-header">
+              <div class="project-title">Email Verification SaaS</div>
+              <div class="project-subtitle">
+                konnmail.com / email-verifier.pro
+              </div>
+            </div>
+            <div class="project-body">
+              <p class="project-description">
+                Designed a bulk email verification tool to validate email lists.
+                Features include syntax validation, SMTP checks, and
+                comprehensive dashboard reporting.
+              </p>
+              <div class="project-tech">
+                <span class="tech-tag">React.js</span>
+                <span class="tech-tag">Flask</span>
+                <span class="tech-tag">Python</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-header">
+              <div class="project-title">Exam Scheduling System</div>
+              <div class="project-subtitle">CINEC Campus</div>
+            </div>
+            <div class="project-body">
+              <p class="project-description">
+                Led as project manager using Agile methodology. Designed a
+                dynamic calendar and conflict management system for exam
+                scheduling.
+              </p>
+              <div class="project-tech">
+                <span class="tech-tag">HTML</span>
+                <span class="tech-tag">CSS</span>
+                <span class="tech-tag">JavaScript</span>
+                <span class="tech-tag">PHP</span>
+                <span class="tech-tag">MySQL</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="experience-section">
+      <div class="container">
+        <h2 class="section-title">Work Experience</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <span class="timeline-date">2024 - 2025</span>
+            <h3 class="timeline-title">Full Stack Developer</h3>
+            <p class="timeline-company">Konnetor Pvt Ltd</p>
+            <p class="timeline-description">
+              Developed and maintained full-stack SaaS applications using modern
+              frameworks. Managed deployments using Docker containers, set up
+              CI/CD pipelines, and deployed projects using DevOps practices.
+              Worked with MySQL and PostgreSQL databases, focusing on query
+              optimization and data structure design.
+            </p>
+            <div class="timeline-tech">
+              <span class="tech-tag">React.js</span>
+              <span class="tech-tag">TypeScript</span>
+              <span class="tech-tag">FastAPI</span>
+              <span class="tech-tag">Flask</span>
+              <span class="tech-tag">Django</span>
+              <span class="tech-tag">PHP</span>
+              <span class="tech-tag">Docker</span>
+              <span class="tech-tag">CI/CD</span>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <span class="timeline-date">2022 - 2023</span>
+            <h3 class="timeline-title">Web Developer (Part-time)</h3>
+            <p class="timeline-company">Thinkado Pvt Ltd</p>
+            <p class="timeline-description">
+              Contributed to the development and maintenance of ecommerce
+              platforms, working with Shopify and WooCommerce. Improved frontend
+              UI/UX to increase user engagement and retention. Implemented
+              backend functionalities including payment gateways and product
+              management systems.
+            </p>
+            <div class="timeline-tech">
+              <span class="tech-tag">Shopify</span>
+              <span class="tech-tag">WooCommerce</span>
+              <span class="tech-tag">Hydrogen</span>
+              <span class="tech-tag">JavaScript</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+      <div class="container">
+        <h2 class="section-title">Get In Touch</h2>
+        <div class="contact-info">
+          <div class="contact-item">
+            <div class="contact-icon">📧</div>
+            <div class="contact-text">
+              <div class="contact-label">Email</div>
+              <div class="contact-value">
+                <a href="mailto:pathumh074@gmail.com">pathumh074@gmail.com</a>
+              </div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📱</div>
+            <div class="contact-text">
+              <div class="contact-label">Phone</div>
+              <div class="contact-value">
+                <a href="tel:+94719158514">+94 71 915 8514</a>
+              </div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div class="contact-text">
+              <div class="contact-label">Location</div>
+              <div class="contact-value">Kegalle, Sri Lanka</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <p>&copy; 2025 Pathum Himantha. All rights reserved.</p>
+    </footer>
   </body>
 </html>
